@@ -1,5 +1,3 @@
-import { createClient } from "@/lib/supabase/server";
-import { motion } from "framer-motion";
 import Link from "next/link";
 import { Play, Flame, Trophy, Star, Clock, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -9,11 +7,8 @@ import { currentUser as mockUser } from "@/lib/data";
 
 import { UserAvatar } from "@/components/user-avatar";
 
-export default async function Home() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-
-  const username = user?.user_metadata?.username || user?.email?.split('@')[0] || mockUser.username;
+export default function Home() {
+  const username = mockUser.username;
 
   return (
     <div className="space-y-6 md:space-y-8 pb-20">
